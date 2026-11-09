@@ -4,15 +4,15 @@
     import { Dot, GlobeIcon, InfoIcon, MenuIcon, XIcon } from "@lucide/svelte";
     import { Dialog, Navigation, Portal } from "@skeletonlabs/skeleton-svelte";
     import SelectLocale from "./SelectLocale.svelte";
-    import { tools_for } from "$lib/langs";
-    import { m } from "$lib/paraglide/messages";
+    import { tools_for } from "#lib/langs.ts";
+    import { m } from "#lib/paraglide/messages.js";
 
     let lang = $derived(page.params.lang);
     let on_lang_page = $derived(lang && page.url.pathname.includes("/" + lang));
 
     const constant_links = $derived([
         { label: m.languages(), href: resolve("/"), icon: GlobeIcon },
-        { label: m.about(), href: resolve("/about"), icon: InfoIcon },
+        { label: m.about(), href: resolve("about"), icon: InfoIcon },
     ]);
 
     const tool_titles = {
@@ -80,7 +80,9 @@
                                 {#each tools_for[lang] as tool}
                                     <Dialog.Trigger>
                                         <a
-                                            href={resolve(`/${lang}/${tool}`)}
+                                            href={resolve(`/[lang=langs]/${tool}`, {
+                                                lang,
+                                            })}
                                             title={tool}
                                             class="btn text-primary-900-100 w-full justify-start px-2 text-sm"
                                         >
@@ -96,7 +98,7 @@
                             </Navigation.Label>
                             <Dialog.Trigger>
                                 <a
-                                    href={resolve("/unknown-lemmas")}
+                                    href={resolve("unknown-lemmas")}
                                     title="unknown lemmas"
                                     class="btn text-primary-900-100 w-full justify-start px-2 text-sm"
                                 >
@@ -105,7 +107,7 @@
                             </Dialog.Trigger>
                             <Dialog.Trigger>
                                 <a
-                                    href={resolve("/lemmacount")}
+                                    href={resolve("lemmacount")}
                                     title="lemmacount"
                                     class="btn text-primary-900-100 w-full justify-start px-2 text-sm"
                                 >

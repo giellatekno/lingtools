@@ -1,9 +1,9 @@
-import { tools_for } from "$lib/langs";
+import { tools_for } from "#lib/langs.ts";
 import { error } from "@sveltejs/kit";
 import type { PageLoad } from "./$types";
-import { disambiguate_parser } from "$lib/parsers";
-import { api_fetch } from "$lib/api";
-import { StringResponse } from "$lib/types";
+import { disambiguate_parser } from "#lib/parsers.ts";
+import { api_fetch } from "#lib/api.ts";
+import { StringResponse } from "#lib/types.ts";
 
 export const load: PageLoad = async ({ url, params, fetch }) => {
     if (!tools_for[params.lang].includes("disambiguate")) {

@@ -1,6 +1,6 @@
 <script lang="ts">
     import { goto } from "$app/navigation";
-    import { m } from "$lib/paraglide/messages";
+    import { m } from "#lib/paraglide/messages.js";
     import { SearchIcon } from "@lucide/svelte";
     import { Switch } from "@skeletonlabs/skeleton-svelte";
 

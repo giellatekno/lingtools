@@ -1,13 +1,13 @@
 <script lang="ts">
     import type { PageData } from "./$types";
-    import { copy_text, POS_TAGS } from "$lib/utils";
-    import Table from "$components/Table.svelte";
-    import ErrorBox from "$components/ErrorBox.svelte";
-    import FormWrapper from "$components/FormWrapper.svelte";
-    import TextForm from "$components/TextForm.svelte";
-    import { m } from "$lib/paraglide/messages";
+    import { copy_text, POS_TAGS } from "#lib/utils.ts";
+    import Table from "#components/Table.svelte";
+    import ErrorBox from "#components/ErrorBox.svelte";
+    import FormWrapper from "#components/FormWrapper.svelte";
+    import TextForm from "#components/TextForm.svelte";
+    import { m } from "#lib/paraglide/messages.js";
     import { page } from "$app/state";
-    import { getLocale } from "$lib/paraglide/runtime";
+    import { getLocale } from "#lib/paraglide/runtime.js";
     import { langname } from "@giellatekno/langnames";
     import { createToaster, Toast } from "@skeletonlabs/skeleton-svelte";
     import { CopyCheckIcon } from "@lucide/svelte";

@@ -1,7 +1,7 @@
 <script lang="ts">
     import "../app.css";
-    import AppBar from "$components/AppBar.svelte";
-    import Footer from "$components/Footer.svelte";
+    import AppBar from "#components/AppBar.svelte";
+    import Footer from "#components/Footer.svelte";
 
     let { children } = $props();
 </script>

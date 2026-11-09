@@ -1,7 +1,7 @@
 <script lang="ts">
     import GTLogoTextUnder from "./GTLogoTextUnder.svelte";
-    import uit_logo_sme from "$assets/uit_logo/uit_logo_sme.png";
-    import { m } from "$lib/paraglide/messages";
+    import uit_logo_sme from "#assets/uit_logo/uit_logo_sme.png";
+    import { m } from "#lib/paraglide/messages.js";
 </script>
 
 <footer

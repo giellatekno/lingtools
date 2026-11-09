@@ -1,8 +1,8 @@
 <script lang="ts">
-    import { m } from "$lib/paraglide/messages";
+    import { m } from "#lib/paraglide/messages.js";
     import type { Snippet } from "svelte";
     import ToolDescription from "./ToolInstruction.svelte";
-    import type { Tools } from "$lib/langs";
+    import type { Tools } from "#lib/langs.ts";
 
     let { children, tool }: { children: Snippet; tool: Tools } = $props();
 

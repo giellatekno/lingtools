@@ -1,5 +1,5 @@
 <script lang="ts">
-    import type { ParsedAnalysis } from "$lib/parsers";
+    import type { ParsedAnalysis } from "#lib/parsers.ts";
 
     let { results }: { results: ParsedAnalysis[] | undefined } = $props();
     // $effect(() => console.log(results));

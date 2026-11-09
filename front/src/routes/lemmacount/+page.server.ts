@@ -1,7 +1,7 @@
 import type { Actions } from "./$types";
 import { fail } from "@sveltejs/kit";
 import { gzipSync } from "zlib";
-import { api_post } from "$lib/api";
+import { api_post } from "#lib/api.ts";
 
 export const actions = {
     default: async ({ request, fetch }) => {

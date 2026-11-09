@@ -1,4 +1,4 @@
-import { env } from "$env/dynamic/public";
+import { PUBLIC_API_ROOT } from "$app/env/public";
 import { z } from "zod";
 
 export async function api_fetch<T extends z.ZodTypeAny = z.ZodUnknown>(
@@ -6,7 +6,7 @@ export async function api_fetch<T extends z.ZodTypeAny = z.ZodUnknown>(
     fetchFn: typeof fetch,
     schema: T,
 ): Promise<z.infer<T>> {
-    const backend_url = `${env.PUBLIC_API_ROOT}/${path}`;
+    const backend_url = `${PUBLIC_API_ROOT}/${path}`;
     let response;
     try {
         response = await fetchFn(backend_url);
@@ -69,7 +69,7 @@ export async function api_post(
 ) {
     let response;
     try {
-        response = await fetchFn(`${env.PUBLIC_API_ROOT}/${path}`, {
+        response = await fetchFn(`${PUBLIC_API_ROOT}/${path}`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",

@@ -1,11 +1,11 @@
 <script lang="ts">
     import { goto } from "$app/navigation";
     import { resolve } from "$app/paths";
-    import { langs, sami_langs, nonsamiuralic_langs, other_langs } from "$lib/langs";
+    import { langs, sami_langs, nonsamiuralic_langs, other_langs } from "#lib/langs.ts";
     import { langname } from "@giellatekno/langnames";
     import { SearchIcon } from "@lucide/svelte";
-    import { m } from "$lib/paraglide/messages";
-    import { getLocale } from "$lib/paraglide/runtime";
+    import { m } from "#lib/paraglide/messages.js";
+    import { getLocale } from "#lib/paraglide/runtime.js";
 
     let search = $state("");
     let selectedIndex = $state(0);
@@ -43,7 +43,9 @@
             selectedIndex = (selectedIndex - 1 + suggestions.length) % suggestions.length;
         } else if (ev.key === "Enter") {
             ev.preventDefault();
-            await goto(resolve(`/${suggestions[selectedIndex].iso}`));
+            await goto(
+                resolve("/[lang=langs]", { lang: suggestions[selectedIndex].iso }),
+            );
         }
     }
 
@@ -100,7 +102,7 @@
                                     selectedIndex
                                         ? 'preset-tonal'
                                         : ''}"
-                                    href={resolve(`/${iso}`)}
+                                    href={resolve(`/[lang=langs]`, { lang: iso })}
                                 >
                                     <div class="flex justify-between">
                                         <span>{name}</span>
@@ -125,7 +127,7 @@
                         {#each group.langset as { iso, name }}
                             <a
                                 class="btn preset-outlined-primary-500 bg-surface-50 hover:preset-tonal-primary w-full text-center text-sm lg:text-base"
-                                href={resolve(`/${iso}`)}
+                                href={resolve(`/[lang=langs]`, { lang: iso })}
                             >
                                 <span class="truncate">{name}</span>
                             </a>

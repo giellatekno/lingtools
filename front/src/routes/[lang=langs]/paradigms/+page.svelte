@@ -1,12 +1,12 @@
 <script lang="ts">
     import type { PageData } from "./$types";
-    import ParadigmWrapper from "$components/ParadigmWrapper.svelte";
-    import ErrorBox from "$components/ErrorBox.svelte";
-    import FormWrapper from "$components/FormWrapper.svelte";
-    import ParadigmForm from "$components/ParadigmForm.svelte";
-    import { hasParadigmSchema } from "$lib/paradigms/registry";
-    import { m } from "$lib/paraglide/messages";
-    import { getLocale } from "$lib/paraglide/runtime";
+    import ParadigmWrapper from "#components/ParadigmWrapper.svelte";
+    import ErrorBox from "#components/ErrorBox.svelte";
+    import FormWrapper from "#components/FormWrapper.svelte";
+    import ParadigmForm from "#components/ParadigmForm.svelte";
+    import { hasParadigmSchema } from "#lib/paradigms/registry.ts";
+    import { m } from "#lib/paraglide/messages.js";
+    import { getLocale } from "#lib/paraglide/runtime.js";
     import { langname } from "@giellatekno/langnames";
     import { page } from "$app/state";
     import { Progress } from "@skeletonlabs/skeleton-svelte";

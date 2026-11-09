@@ -1,13 +1,13 @@
 <script lang="ts">
     import { Popover, Portal } from "@skeletonlabs/skeleton-svelte";
     import { LanguagesIcon } from "@lucide/svelte";
-    import sme_flag from "$assets/flags/sme.svg";
-    import nob_flag from "$assets/flags/nob.svg";
-    import fin_flag from "$assets/flags/fin.svg";
-    import eng_flag from "$assets/flags/eng.svg";
-    import rus_flag from "$assets/flags/rus.svg";
-    import { m } from "$lib/paraglide/messages";
-    import { locales, setLocale } from "$lib/paraglide/runtime";
+    import sme_flag from "#assets/flags/sme.svg";
+    import nob_flag from "#assets/flags/nob.svg";
+    import fin_flag from "#assets/flags/fin.svg";
+    import eng_flag from "#assets/flags/eng.svg";
+    import rus_flag from "#assets/flags/rus.svg";
+    import { m } from "#lib/paraglide/messages.js";
+    import { locales, setLocale } from "#lib/paraglide/runtime.js";
     import { interface_language } from "@giellatekno/langnames";
 
     let flag_icons: Record<string, string> = {

@@ -1,7 +1,7 @@
 <script lang="ts">
     import Table from "./Table.svelte";
-    import type { ParsedParadigm } from "$lib/parsers";
-    import { m } from "$lib/paraglide/messages";
+    import type { ParsedParadigm } from "#lib/parsers.ts";
+    import { m } from "#lib/paraglide/messages.js";
 
     let { elem }: { elem: ParsedParadigm } = $props();
 </script>

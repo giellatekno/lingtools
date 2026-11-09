@@ -1,8 +1,8 @@
-import { tools_for } from "$lib/langs";
+import { tools_for } from "#lib/langs.ts";
 import { error } from "@sveltejs/kit";
 import type { PageLoad } from "./$types";
-import { AnalyzeResponse } from "$lib/types";
-import { api_fetch } from "$lib/api";
+import { AnalyzeResponse } from "#lib/types.ts";
+import { api_fetch } from "#lib/api.ts";
 
 export const load: PageLoad = async ({ params, url, fetch }) => {
     if (!tools_for[params.lang].includes("analyze")) {

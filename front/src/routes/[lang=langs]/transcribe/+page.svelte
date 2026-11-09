@@ -1,10 +1,10 @@
 <script lang="ts">
     import type { PageData } from "./$types";
-    import ErrorBox from "$components/ErrorBox.svelte";
-    import FormWrapper from "$components/FormWrapper.svelte";
-    import TextForm from "$components/TextForm.svelte";
-    import { m } from "$lib/paraglide/messages";
-    import { getLocale } from "$lib/paraglide/runtime";
+    import ErrorBox from "#components/ErrorBox.svelte";
+    import FormWrapper from "#components/FormWrapper.svelte";
+    import TextForm from "#components/TextForm.svelte";
+    import { m } from "#lib/paraglide/messages.js";
+    import { getLocale } from "#lib/paraglide/runtime.js";
     import { langname } from "@giellatekno/langnames";
     import { page } from "$app/state";
 

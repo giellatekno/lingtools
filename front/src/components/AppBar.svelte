@@ -5,31 +5,36 @@
     import { page } from "$app/state";
     import { InfoIcon } from "@lucide/svelte";
     import MobileSideBar from "./MobileSideBar.svelte";
-    import { m } from "$lib/paraglide/messages";
-    import { tools_for } from "$lib/langs";
+    import { m } from "#lib/paraglide/messages.js";
+    import { tools_for } from "#lib/langs.ts";
     import AppBarMenu from "./AppBarMenu.svelte";
     import GTLogo from "./GTLogo.svelte";
 
     let lang = $derived(page.params.lang || "");
 
+    const tool_titles = {
+        analyze: m.analyze_title,
+        dependency: m.dependency_title,
+        disambiguate: m.disambiguate_title,
+        generate: m.generate_title,
+        hyphenate: m.hyphenate_title,
+        numbers: m.numbers_title,
+        paradigms: m.paradigms_title,
+        transcribe: m.transcribe_title,
+    };
+
     const lang_tools = $derived(
-        (
-            [
-                { title: m.analyze_title, route: "analyze" },
-                { title: m.dependency_title, route: "dependency" },
-                { title: m.disambiguate_title, route: "disambiguate" },
-                { title: m.generate_title, route: "generate" },
-                { title: m.hyphenate_title, route: "hyphenate" },
-                { title: m.numbers_title, route: "numbers" },
-                { title: m.paradigms_title, route: "paradigms" },
-                { title: m.transcribe_title, route: "transcribe" },
-            ] as const
-        ).filter((tool) => lang && tools_for[lang].includes(tool.route)),
+        lang
+            ? (tools_for[lang] ?? []).map((tool) => ({
+                  title: tool_titles[tool],
+                  href: resolve(`/[lang=langs]/${tool}`, { lang }),
+              }))
+            : [],
     );
 
     const other_tools = [
-        { title: m.unknownlemmas_title, route: "unknown-lemmas" },
-        { title: m.lemmacount_title, route: "lemmacount" },
+        { title: m.unknownlemmas_title, href: resolve("/unknown-lemmas") },
+        { title: m.lemmacount_title, href: resolve("/lemmacount") },
     ];
 </script>
 
@@ -59,7 +64,7 @@
             </a>
 
             {#if lang}
-                <AppBarMenu title={m.languagetools} items={lang_tools} {lang} />
+                <AppBarMenu title={m.languagetools} items={lang_tools} />
             {/if}
 
             <AppBarMenu title={m.other_tools} items={other_tools} />
@@ -68,11 +73,12 @@
         <AppBar.Trail class="hidden h-full flex-row items-center gap-1 lg:flex">
             <a
                 class="btn hover:preset-tonal hover:text-surface-50"
-                href={resolve("/about")}
+                href={resolve("about")}
             >
                 <InfoIcon class="size-5" />
                 {m.about()}
             </a>
+
             <SelectLocale />
         </AppBar.Trail>
     </AppBar.Toolbar>

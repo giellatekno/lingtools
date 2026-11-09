@@ -1,6 +1,6 @@
 <script lang="ts">
-    import type { Tools } from "$lib/langs";
-    import { m } from "$lib/paraglide/messages";
+    import type { Tools } from "#lib/langs.ts";
+    import { m } from "#lib/paraglide/messages.js";
     import { CircleQuestionMarkIcon, XIcon } from "@lucide/svelte";
     import { Dialog, Portal } from "@skeletonlabs/skeleton-svelte";
 

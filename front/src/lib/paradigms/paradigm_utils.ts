@@ -1,4 +1,4 @@
-import type { ParsedParadigm } from "$lib/parsers";
+import type { ParsedParadigm } from "#lib/parsers.ts";
 
 export function get_entry(tags: string, elem: ParsedParadigm) {
     const wordforms = elem.wordforms.get(tags);
