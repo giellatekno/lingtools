@@ -38,9 +38,7 @@
     ];
 </script>
 
-<AppBar
-    class="bg-primary-600 text-primary-contrast-950-50 border-surface-950-50 sticky top-0 z-50 "
->
+<AppBar class="bg-primary-500 text-primary-contrast-950-50 sticky top-0 z-50 ">
     <AppBar.Toolbar
         class="mx-auto w-full grid-cols-[1fr_auto_1fr] lg:grid-cols-[auto_auto]"
     >
@@ -56,10 +54,7 @@
                 {m.page_title()}
             </a>
 
-            <a
-                href={resolve("/")}
-                class="btn hover:preset-tonal hover:text-surface-50 flex items-center gap-2"
-            >
+            <a href={resolve("/")} class="btn hover:preset-tonal hover:text-surface-50">
                 {m.languages()}
             </a>
 

@@ -10,10 +10,10 @@
     },
     "devDependencies": {
         "@fontsource/fira-mono": "^5.3.0",
-        "@inlang/paraglide-js": "^2.29.3",
+        "@inlang/paraglide-js": "^3.2.1",
         "@neoconfetti/svelte": "^2.2.2",
-        "@skeletonlabs/skeleton": "^4.15.2",
-        "@skeletonlabs/skeleton-svelte": "^4.15.2",
+        "@skeletonlabs/skeleton": "^5.0.0",
+        "@skeletonlabs/skeleton-svelte": "^5.0.0",
         "@sveltejs/adapter-node": "^6.0.1",
         "@sveltejs/enhanced-img": "^1.0.0",
         "@sveltejs/kit": "^3.0.0",
@@ -34,6 +34,7 @@
     },
     "type": "module",
     "dependencies": {
+        "@fontsource-variable/roboto": "^5.3.0",
         "@giellatekno/langnames": "^1.2.2",
         "@lucide/svelte": "^1.70.0",
         "jsonc-parser": "^3.3.1",

@@ -15,7 +15,7 @@
 </script>
 
 <Menu onSelect={(e) => goto(e.value, { refreshAll: true })}>
-    <Menu.Trigger class="btn hover:preset-tonal hover:text-surface-50">
+    <Menu.Trigger class="btn hover:preset-tonal hover:text-surface-50 text-xl">
         {title()}
         <ChevronDown class="size-5" />
     </Menu.Trigger>
@@ -25,7 +25,7 @@
                 class="card preset-filled-surface-50-950 z-50 min-w-48 p-2 shadow-xl"
             >
                 {#each items as { title, href } (href)}
-                    <Menu.Item value={href} class="btn w-full justify-start">
+                    <Menu.Item value={href} class="btn w-full justify-start text-xl">
                         <Menu.ItemText>
                             {title()}
                         </Menu.ItemText>

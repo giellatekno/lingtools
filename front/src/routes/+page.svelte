@@ -77,18 +77,19 @@
         <label class="label w-full max-w-sm">
             <div class="relative">
                 <span class="label-text">{m.searchforlangs()}</span>
-                <div class="input-group bg-surface-50 grid-cols-[1fr_auto]">
+                <div class="field-group bg-surface-50 grid-cols-[1fr_auto]">
                     <input
-                        class="ig-input text-lg"
+                        name="search"
+                        class="input text-lg"
                         type="text"
                         {onkeydown}
                         bind:value={search}
                         placeholder=""
                         autocomplete="off"
                     />
-                    <div class="ig-cell preset-tonal px-4">
+                    <label class="label label-text preset-tonal px-4" for="search">
                         <SearchIcon class="size-5" />
-                    </div>
+                    </label>
                 </div>
                 {#if suggestions.length > 0}
                     <ul
