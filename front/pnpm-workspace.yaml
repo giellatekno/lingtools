@@ -2,4 +2,4 @@ allowBuilds:
     esbuild: true
     sharp: true
 minimumReleaseAgeExclude:
-  - '@giellatekno/langnames@1.2.2'
+  - '@giellatekno/langnames@1.2.3'
