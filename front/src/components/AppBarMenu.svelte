@@ -15,17 +15,15 @@
 </script>
 
 <Menu onSelect={(e) => goto(e.value, { refreshAll: true })}>
-    <Menu.Trigger class="btn hover:preset-tonal hover:text-surface-50 text-xl">
+    <Menu.Trigger class="btn btn-xl hover:preset-tonal hover:text-brand-contrast-light">
         {title()}
-        <ChevronDown class="size-5" />
+        <ChevronDown class="size-elem-xl" />
     </Menu.Trigger>
     <Portal>
         <Menu.Positioner>
-            <Menu.Content
-                class="card preset-filled-surface-50-950 z-50 min-w-48 p-2 shadow-xl"
-            >
+            <Menu.Content class="z-50 min-w-48">
                 {#each items as { title, href } (href)}
-                    <Menu.Item value={href} class="btn w-full justify-start text-xl">
+                    <Menu.Item value={href} class="btn btn-xl w-full justify-start">
                         <Menu.ItemText>
                             {title()}
                         </Menu.ItemText>

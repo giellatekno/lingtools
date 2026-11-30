@@ -5,7 +5,6 @@
 
 @import "@skeletonlabs/skeleton";
 @import "@skeletonlabs/skeleton-svelte";
-@import "@skeletonlabs/skeleton/themes/cerberus";
 @import "../giellatekno.css";
 
 @custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));

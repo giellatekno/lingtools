@@ -1,6 +1,5 @@
 <script lang="ts">
     import { AppBar } from "@skeletonlabs/skeleton-svelte";
-    import SelectLocale from "./SelectLocale.svelte";
     import { resolve } from "$app/paths";
     import { page } from "$app/state";
     import { InfoIcon } from "@lucide/svelte";
@@ -9,6 +8,7 @@
     import { tools_for } from "#lib/langs.ts";
     import AppBarMenu from "./AppBarMenu.svelte";
     import GTLogo from "./GTLogo.svelte";
+    import LocaleSelector from "./LocaleSelector.svelte";
 
     let lang = $derived(page.params.lang || "");
 
@@ -38,23 +38,23 @@
     ];
 </script>
 
-<AppBar class="bg-primary-500 text-primary-contrast-950-50 sticky top-0 z-50 ">
+<AppBar class="preset-filled-brand sticky top-0 z-50">
     <AppBar.Toolbar
         class="mx-auto w-full grid-cols-[1fr_auto_1fr] lg:grid-cols-[auto_auto]"
     >
         <AppBar.Lead class="lg:hidden">
             <MobileSideBar />
         </AppBar.Lead>
-        <AppBar.Headline class="hidden flex-row items-center gap-1 lg:flex">
-            <a
-                href={resolve("/")}
-                class="mr-4 flex flex-row text-xl font-bold lg:text-3xl"
-            >
-                <GTLogo class="h-10" />
+        <AppBar.Headline class="hidden flex-row items-center gap-4 lg:flex">
+            <a href={resolve("/")} class="h4 lg:h2 flex flex-row text-center">
+                <GTLogo class="h-9.5" />
                 {m.page_title()}
             </a>
 
-            <a href={resolve("/")} class="btn hover:preset-tonal hover:text-surface-50">
+            <a
+                href={resolve("/")}
+                class="btn btn-xl hover:preset-tonal hover:text-brand-contrast-light"
+            >
                 {m.languages()}
             </a>
 
@@ -65,16 +65,16 @@
             <AppBarMenu title={m.other_tools} items={other_tools} />
         </AppBar.Headline>
 
-        <AppBar.Trail class="hidden h-full flex-row items-center gap-1 lg:flex">
+        <AppBar.Trail class="hidden h-full flex-row items-center lg:flex">
             <a
-                class="btn hover:preset-tonal hover:text-surface-50"
                 href={resolve("about")}
+                class="btn btn-xl hover:preset-tonal hover:text-brand-contrast-light"
             >
-                <InfoIcon class="size-5" />
+                <InfoIcon class="size-elem-xl" />
                 {m.about()}
             </a>
 
-            <SelectLocale />
+            <LocaleSelector />
         </AppBar.Trail>
     </AppBar.Toolbar>
 </AppBar>
