@@ -11,6 +11,7 @@
     "documentation": "Documentation",
     "giellatekno": "Giellatekno, Centre for Sámi language technology",
     "uit": "UiT The Arctic University of Norway",
+    "madeby": "Made by Giellatekno, The Centre for Sámi language technology at UiT The Arctic University of Norway",
 
     "notfound": "The page you're looking for doesn't exist.",
     "erroroccured": "An error occured",
@@ -31,7 +32,7 @@
     "searchforlangs": "Search for languages by name or ISO code",
     "filters": "Filters",
     "samilanguages": "Sámi languages",
-    "nonsamiuralic": "Non-Sámi Uralic",
+    "otheruralic": "Non-Sámi Uralic",
     "otherlanguages": "Other languages",
     "noresults": "No resuts for search...",
 

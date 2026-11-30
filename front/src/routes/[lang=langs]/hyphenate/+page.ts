@@ -1,9 +1,9 @@
-import { tools_for } from "$lib/langs";
-import { hyphenate_parser } from "$lib/parsers";
+import { tools_for } from "#lib/langs.ts";
+import { hyphenate_parser } from "#lib/parsers.ts";
 import { error } from "@sveltejs/kit";
 import type { PageLoad } from "./$types";
-import { api_fetch } from "$lib/api";
-import { StringResponse } from "$lib/types";
+import { api_fetch } from "#lib/api.ts";
+import { StringResponse } from "#lib/types.ts";
 
 export const load: PageLoad = async ({ url, params, fetch }) => {
     if (!tools_for[params.lang].includes("hyphenate")) {

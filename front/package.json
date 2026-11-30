@@ -10,34 +10,41 @@
     },
     "devDependencies": {
         "@fontsource/fira-mono": "^5.3.0",
-        "@inlang/paraglide-js": "^2.29.3",
+        "@inlang/paraglide-js": "^3.2.1",
         "@neoconfetti/svelte": "^2.2.2",
-        "@skeletonlabs/skeleton": "^4.15.2",
-        "@skeletonlabs/skeleton-svelte": "^4.15.2",
-        "@sveltejs/adapter-node": "^5.5.8",
-        "@sveltejs/enhanced-img": "^0.10.4",
-        "@sveltejs/kit": "^2.70.4",
-        "@sveltejs/vite-plugin-svelte": "^6.2.4",
+        "@skeletonlabs/skeleton": "^5.0.0",
+        "@skeletonlabs/skeleton-svelte": "^5.0.0",
+        "@sveltejs/adapter-node": "^6.0.1",
+        "@sveltejs/enhanced-img": "^1.0.0",
+        "@sveltejs/kit": "^3.0.0",
+        "@sveltejs/vite-plugin-svelte": "^7.0.0",
         "@tailwindcss/forms": "^0.5.11",
         "@tailwindcss/vite": "^4.3.5",
         "@tsconfig/svelte": "^5.0.8",
-        "prettier": "^3.9.10",
-        "prettier-plugin-svelte": "^3.5.2",
-        "prettier-plugin-tailwindcss": "^0.7.4",
+        "prettier": "3.9.10",
+        "prettier-plugin-svelte": "^4.1.1",
+        "prettier-plugin-tailwindcss": "^0.8.1",
         "svelte": "^5.57.3",
         "svelte-check": "^4.7.8",
         "tailwindcss": "^4.3.5",
         "ts-node": "^10.9.2",
         "tslib": "^2.9.1",
-        "typescript": "^5.9.3",
-        "vite": "^7.3.7"
+        "typescript": "6",
+        "vite": "^8.3.6"
     },
     "type": "module",
     "dependencies": {
-        "@giellatekno/langnames": "^1.2.1",
+        "@fontsource-variable/roboto": "^5.3.0",
+        "@giellatekno/langnames": "^1.2.2",
         "@lucide/svelte": "^1.70.0",
         "jsonc-parser": "^3.3.1",
         "zod": "^4.6.7"
     },
-    "packageManager": "pnpm@10.25.0+sha512.5e82639027af37cf832061bcc6d639c219634488e0f2baebe785028a793de7b525ffcd3f7ff574f5e9860654e098fe852ba8ac5dd5cefe1767d23a020a92f501"
+    "packageManager": "pnpm@12.18.0+sha512.9d7882d5dc82147ecfc4e062aa34834e0ad0296710a1837a1115ae012127d36b7109e321ac1598a1dd0a65597681b1e99917e12ed0d749eae91187943363beb3",
+    "imports": {
+        "#lib": "./src/lib/index.js",
+        "#lib/*": "./src/lib/*",
+        "#components/*": "./src/components/*",
+        "#assets/*": "./src/assets/*"
+    }
 }

@@ -1,22 +1,18 @@
 <script lang="ts">
     import { goto } from "$app/navigation";
     import { resolve } from "$app/paths";
-    import { langs, sami_langs, nonsamiuralic_langs, other_langs } from "$lib/langs";
+    import { langs, sami_langs, other_uralic, other_langs } from "#lib/langs.ts";
     import { langname } from "@giellatekno/langnames";
     import { SearchIcon } from "@lucide/svelte";
-    import { m } from "$lib/paraglide/messages";
-    import { getLocale } from "$lib/paraglide/runtime";
+    import { m } from "#lib/paraglide/messages.js";
+    import { getLocale } from "#lib/paraglide/runtime.js";
 
     let search = $state("");
     let selectedIndex = $state(0);
 
     let locale = getLocale();
 
-    let all_langs = $derived(
-        langs
-            .map((iso) => ({ iso, name: langname(iso, locale) }))
-            .sort((a, b) => a.name.localeCompare(b.name)),
-    );
+    let all_langs = $derived(langs.map((iso) => ({ iso, name: langname(iso, locale) })));
 
     let suggestions = $derived(
         search === ""
@@ -43,7 +39,9 @@
             selectedIndex = (selectedIndex - 1 + suggestions.length) % suggestions.length;
         } else if (ev.key === "Enter") {
             ev.preventDefault();
-            await goto(resolve(`/${suggestions[selectedIndex].iso}`));
+            await goto(
+                resolve("/[lang=langs]", { lang: suggestions[selectedIndex].iso }),
+            );
         }
     }
 
@@ -53,8 +51,8 @@
             langset: all_langs.filter((e) => sami_langs.has(e.iso)),
         },
         {
-            title: m.nonsamiuralic,
-            langset: all_langs.filter((e) => nonsamiuralic_langs.has(e.iso)),
+            title: m.otheruralic,
+            langset: all_langs.filter((e) => other_uralic.has(e.iso)),
         },
         {
             title: m.otherlanguages,
@@ -67,30 +65,31 @@
     <title>{m.page_title()}</title>
 </svelte:head>
 
-<div class=" flex w-full flex-col items-center gap-8 p-6">
+<div class="flex w-full flex-col items-center gap-8 p-6">
     <div class="flex flex-col items-center gap-6">
-        <p class="max-w-lg text-center text-lg">
-            {m.index_description()}
-        </p>
-        <label class="label w-full max-w-sm">
+        <label class="w-full max-w-sm">
             <div class="relative">
                 <span class="label-text">{m.searchforlangs()}</span>
-                <div class="input-group bg-surface-50 grid-cols-[1fr_auto]">
+                <div class="field-group grid-cols-[1fr_auto]">
                     <input
-                        class="ig-input text-lg"
+                        class="input field-xl"
+                        name="search"
                         type="text"
+                        placeholder={m.search() + "..."}
                         {onkeydown}
                         bind:value={search}
-                        placeholder=""
                         autocomplete="off"
                     />
-                    <div class="ig-cell preset-tonal px-4">
-                        <SearchIcon class="size-5" />
-                    </div>
+                    <!-- <label -->
+                    <!--     class="label label-text preset-filled-surface-200-800" -->
+                    <!--     for="search" -->
+                    <!-- > -->
+                    <!--     <SearchIcon size={16} /> -->
+                    <!-- </label> -->
                 </div>
                 {#if suggestions.length > 0}
                     <ul
-                        class="card preset-filled-surface-50-950 absolute top-full z-50 mt-1 w-full overflow-y-auto shadow-lg"
+                        class="card preset-filled-surface-50-950 outline-surface-200-800 absolute top-full z-50 mt-1 w-full overflow-y-auto shadow-md outline"
                         style="max-height: 16rem"
                     >
                         {#each suggestions as { iso, name }, i}
@@ -100,7 +99,7 @@
                                     selectedIndex
                                         ? 'preset-tonal'
                                         : ''}"
-                                    href={resolve(`/${iso}`)}
+                                    href={resolve(`/[lang=langs]`, { lang: iso })}
                                 >
                                     <div class="flex justify-between">
                                         <span>{name}</span>
@@ -114,18 +113,17 @@
             </div>
         </label>
     </div>
-    <!-- <hr class="hr border-surface-400-600" /> -->
 
-    <div class="grid w-fit grid-cols-1 gap-12 lg:grid-cols-3">
+    <div class="grid w-fit grid-cols-1 gap-16 lg:grid-cols-3">
         {#each groups as group}
             {#if group.langset.length}
                 <div class="flex flex-col gap-2">
                     <h4 class="lg:h4 h5">{group.title()}</h4>
-                    <div class="grid grid-cols-2 gap-2">
+                    <div class="gap-elem-sm grid grid-cols-2">
                         {#each group.langset as { iso, name }}
                             <a
                                 class="btn preset-outlined-primary-500 bg-surface-50 hover:preset-tonal-primary w-full text-center text-sm lg:text-base"
-                                href={resolve(`/${iso}`)}
+                                href={resolve(`/[lang=langs]`, { lang: iso })}
                             >
                                 <span class="truncate">{name}</span>
                             </a>

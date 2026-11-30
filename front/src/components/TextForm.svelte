@@ -1,7 +1,7 @@
 <script lang="ts">
-    import { browser } from "$app/environment";
+    import { browser } from "$app/env";
     import { goto } from "$app/navigation";
-    import { m } from "$lib/paraglide/messages";
+    import { m } from "#lib/paraglide/messages.js";
 
     let { value = $bindable(), rows = 6 } = $props();
 
@@ -16,14 +16,14 @@
     async function on_textarea_keydown(ev: KeyboardEvent) {
         if ((ev.metaKey || ev.ctrlKey) && ev.key === "Enter") {
             ev.preventDefault();
-            await goto(`?q=${encodeURIComponent(value)}`, { keepFocus: true });
+            await goto(`?q=${encodeURIComponent(value)}`, { reset: false });
             textarea.focus();
         }
     }
 
     async function on_submit(ev: SubmitEvent) {
         ev.preventDefault();
-        await goto(`?q=${encodeURIComponent(value)}`, { keepFocus: true });
+        await goto(`?q=${encodeURIComponent(value)}`, { reset: false });
         textarea.focus();
     }
 
@@ -42,8 +42,7 @@
         bind:value
         name="q"
         onkeydown={on_textarea_keydown}
-        placeholder={m.writehere()}
-    ></textarea>
+        placeholder={m.writehere()}></textarea>
     <div class="flex flex-row items-center justify-between gap-2 lg:justify-start">
         <button
             class="btn preset-outlined-surface-500 hover:preset-tonal"
@@ -52,9 +51,9 @@
         >
             {m.clear()}
         </button>
-        <button class="btn preset-filled-primary-500" type="submit">
-            {m.submit()}
-        </button>
+
+        <button class="btn preset-filled-primary-500" type="submit">{m.submit()}</button>
+
         <span class="hidden flex-nowrap items-center gap-1 opacity-70 lg:flex">
             {m.submit_keys_1()}
             <kbd class="kbd preset-filled-surface-200-800">{ctrl}</kbd>

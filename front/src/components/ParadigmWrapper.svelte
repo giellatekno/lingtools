@@ -1,13 +1,13 @@
 <script lang="ts">
     import ParadigmTable from "./ParadigmTable.svelte";
-    import ParadigmList from "$components/ParadigmList.svelte";
-    import { m } from "$lib/paraglide/messages";
-    import { paradigm_parser, type ParsedParadigm } from "$lib/parsers";
-    import { getParadigmSchema } from "$lib/paradigms/registry";
+    import ParadigmList from "./ParadigmList.svelte";
+    import { m } from "#lib/paraglide/messages.js";
+    import { paradigm_parser, type ParsedParadigm } from "#lib/parsers.ts";
+    import { getParadigmSchema } from "#lib/paradigms/registry.ts";
     import { page } from "$app/state";
     import { resolve } from "$app/paths";
     import { goto } from "$app/navigation";
-    import type { LanguageSchema } from "$lib/paradigms/paradigm_types";
+    import type { LanguageSchema } from "#lib/paradigms/paradigm_types.ts";
     import { Accordion } from "@skeletonlabs/skeleton-svelte";
     import { ChevronDownIcon, ChevronUpIcon } from "@lucide/svelte";
 

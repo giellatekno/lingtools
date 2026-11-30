@@ -1,9 +1,9 @@
 <script lang="ts">
     import { langname } from "@giellatekno/langnames";
-    import { getLocale } from "$lib/paraglide/runtime";
-    import { m } from "$lib/paraglide/messages.js";
+    import { getLocale } from "#lib/paraglide/runtime.js";
+    import { m } from "#lib/paraglide/messages.js";
     import { Listbox, useListCollection } from "@skeletonlabs/skeleton-svelte";
-    import FileForm from "$components/FileForm.svelte";
+    import FileForm from "#components/FileForm.svelte";
 
     let { form } = $props();
     const LANG_PAIRS: Record<string, string[]> = {

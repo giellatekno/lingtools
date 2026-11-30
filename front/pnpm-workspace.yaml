@@ -1,3 +1,5 @@
-onlyBuiltDependencies:
-  - esbuild
-  - "@tailwindcss/oxide"
+allowBuilds:
+    esbuild: true
+    sharp: true
+minimumReleaseAgeExclude:
+  - '@giellatekno/langnames@1.2.2'

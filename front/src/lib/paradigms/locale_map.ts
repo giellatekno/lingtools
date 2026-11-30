@@ -1,4 +1,4 @@
-import { m } from "$lib/paraglide/messages";
+import { m } from "#lib/paraglide/messages.js";
 
 // Mapping from message keys to paraglide message functions
 // This allows JSON files to use message keys that get resolved to actual localized strings

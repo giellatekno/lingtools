@@ -1,7 +1,7 @@
 <script lang="ts">
     import { enhance } from "$app/forms";
-    import { m } from "$lib/paraglide/messages";
-    import { formatBytes } from "$lib/utils";
+    import { m } from "#lib/paraglide/messages.js";
+    import { formatBytes } from "#lib/utils.ts";
     import type { MessageFunction } from "@inlang/paraglide-js";
     import { FileExclamationPoint, FileIcon } from "@lucide/svelte";
     import { FileUpload } from "@skeletonlabs/skeleton-svelte";
@@ -123,8 +123,7 @@
             name="text"
             placeholder={m.fileform_text_placeholder()}
             disabled={textinput_disabled}
-            onkeydown={on_textarea_keydown}
-        ></textarea>
+            onkeydown={on_textarea_keydown}></textarea>
 
         <div class="flex justify-between">
             <button

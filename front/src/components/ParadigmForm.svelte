@@ -1,6 +1,6 @@
 <script lang="ts">
     import { goto } from "$app/navigation";
-    import { m } from "$lib/paraglide/messages";
+    import { m } from "#lib/paraglide/messages.js";
     import { SearchIcon } from "@lucide/svelte";
     import { Switch } from "@skeletonlabs/skeleton-svelte";
 
@@ -20,9 +20,9 @@
 </script>
 
 <form onsubmit={on_submit} id="form" class="flex flex-col items-center gap-4">
-    <div class="input-group w-full grid-cols-[1fr_auto]">
+    <div class="field-group w-full grid-cols-[1fr_auto]">
         <input
-            class="ig-input h-12 text-lg"
+            class="input h-12 text-lg"
             id="input"
             type="search"
             name="word"
@@ -32,7 +32,7 @@
             spellcheck="false"
             placeholder={m.search() + "..."}
         />
-        <button class="ig-btn preset-filled-primary-500" type="submit">
+        <button class="btn preset-filled-primary-500" type="submit">
             <SearchIcon />
         </button>
     </div>

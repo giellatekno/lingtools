@@ -1,13 +1,13 @@
 <script lang="ts">
     import type { PageData } from "./$types";
-    import ErrorBox from "$components/ErrorBox.svelte";
-    import FormWrapper from "$components/FormWrapper.svelte";
-    import { m } from "$lib/paraglide/messages";
-    import { getLocale } from "$lib/paraglide/runtime";
+    import ErrorBox from "#components/ErrorBox.svelte";
+    import FormWrapper from "#components/FormWrapper.svelte";
+    import { m } from "#lib/paraglide/messages.js";
+    import { getLocale } from "#lib/paraglide/runtime.js";
     import { langname } from "@giellatekno/langnames";
     import { page } from "$app/state";
     import { goto } from "$app/navigation";
-    import { num_lang_details } from "$lib/langs";
+    import { num_lang_details } from "#lib/langs.ts";
 
     interface Props {
         data: PageData;
@@ -50,7 +50,7 @@
         ev.preventDefault();
         const q = format_q();
         await goto(`?q=${encodeURIComponent(q)}&method=${method}`, {
-            keepFocus: true,
+            reset: false,
         });
     }
 

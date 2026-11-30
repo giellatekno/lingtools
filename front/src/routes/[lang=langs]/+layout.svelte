@@ -2,8 +2,8 @@
     import { page } from "$app/state";
     import { langname } from "@giellatekno/langnames";
     import { resolve } from "$app/paths";
-    import { getLocale } from "$lib/paraglide/runtime";
-    import { m } from "$lib/paraglide/messages";
+    import { getLocale } from "#lib/paraglide/runtime.js";
+    import { m } from "#lib/paraglide/messages.js";
 
     let { children } = $props();
 
@@ -22,7 +22,7 @@
         <div
             class="flex w-full flex-col gap-1 lg:flex-row lg:items-center lg:justify-between"
         >
-            <a href={resolve(`/${lang}`)} class="lg:h3 h6 hover:underline">
+            <a href={resolve(`/[lang=langs]`, { lang })} class="lg:h3 h6 hover:underline">
                 {langname(lang, locale)}
             </a>
             <div class="flex gap-2">

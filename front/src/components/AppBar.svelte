@@ -1,79 +1,80 @@
 <script lang="ts">
     import { AppBar } from "@skeletonlabs/skeleton-svelte";
-    import SelectLocale from "./SelectLocale.svelte";
     import { resolve } from "$app/paths";
     import { page } from "$app/state";
     import { InfoIcon } from "@lucide/svelte";
     import MobileSideBar from "./MobileSideBar.svelte";
-    import { m } from "$lib/paraglide/messages";
-    import { tools_for } from "$lib/langs";
+    import { m } from "#lib/paraglide/messages.js";
+    import { tools_for } from "#lib/langs.ts";
     import AppBarMenu from "./AppBarMenu.svelte";
     import GTLogo from "./GTLogo.svelte";
+    import LocaleSelector from "./LocaleSelector.svelte";
 
     let lang = $derived(page.params.lang || "");
 
+    const tool_titles = {
+        analyze: m.analyze_title,
+        dependency: m.dependency_title,
+        disambiguate: m.disambiguate_title,
+        generate: m.generate_title,
+        hyphenate: m.hyphenate_title,
+        numbers: m.numbers_title,
+        paradigms: m.paradigms_title,
+        transcribe: m.transcribe_title,
+    };
+
     const lang_tools = $derived(
-        (
-            [
-                { title: m.analyze_title, route: "analyze" },
-                { title: m.dependency_title, route: "dependency" },
-                { title: m.disambiguate_title, route: "disambiguate" },
-                { title: m.generate_title, route: "generate" },
-                { title: m.hyphenate_title, route: "hyphenate" },
-                { title: m.numbers_title, route: "numbers" },
-                { title: m.paradigms_title, route: "paradigms" },
-                { title: m.transcribe_title, route: "transcribe" },
-            ] as const
-        ).filter((tool) => lang && tools_for[lang].includes(tool.route)),
+        lang
+            ? (tools_for[lang] ?? []).map((tool) => ({
+                  title: tool_titles[tool],
+                  href: resolve(`/[lang=langs]/${tool}`, { lang }),
+              }))
+            : [],
     );
 
     const other_tools = [
-        { title: m.unknownlemmas_title, route: "unknown-lemmas" },
-        { title: m.lemmacount_title, route: "lemmacount" },
+        { title: m.unknownlemmas_title, href: resolve("/unknown-lemmas") },
+        { title: m.lemmacount_title, href: resolve("/lemmacount") },
     ];
 </script>
 
-<AppBar
-    class="bg-primary-600 text-primary-contrast-950-50 border-surface-950-50 sticky top-0 z-50 "
->
+<AppBar class="preset-filled-primary-500 sticky top-0 z-50">
     <AppBar.Toolbar
         class="mx-auto w-full grid-cols-[1fr_auto_1fr] lg:grid-cols-[auto_auto]"
     >
         <AppBar.Lead class="lg:hidden">
             <MobileSideBar />
         </AppBar.Lead>
-        <AppBar.Headline class="hidden flex-row items-center gap-1 lg:flex">
-            <a
-                href={resolve("/")}
-                class="mr-4 flex flex-row text-xl font-bold lg:text-3xl"
-            >
-                <GTLogo class="h-10" />
+        <AppBar.Headline class="hidden flex-row gap-4 lg:flex">
+            <a href={resolve("/")} class="h3 flex flex-row">
+                <GTLogo class="h-8.5" />
                 {m.page_title()}
             </a>
 
             <a
                 href={resolve("/")}
-                class="btn hover:preset-tonal hover:text-surface-50 flex items-center gap-2"
+                class="btn btn-xl hover:preset-tonal hover:text-brand-contrast-light"
             >
                 {m.languages()}
             </a>
 
             {#if lang}
-                <AppBarMenu title={m.languagetools} items={lang_tools} {lang} />
+                <AppBarMenu title={m.languagetools} items={lang_tools} />
             {/if}
 
             <AppBarMenu title={m.other_tools} items={other_tools} />
         </AppBar.Headline>
 
-        <AppBar.Trail class="hidden h-full flex-row items-center gap-1 lg:flex">
+        <AppBar.Trail class="hidden h-full flex-row items-center lg:flex">
             <a
-                class="btn hover:preset-tonal hover:text-surface-50"
-                href={resolve("/about")}
+                href={resolve("about")}
+                class="btn btn-xl hover:preset-tonal hover:text-brand-contrast-light"
             >
-                <InfoIcon class="size-5" />
+                <InfoIcon class="size-elem-xl" />
                 {m.about()}
             </a>
-            <SelectLocale />
+
+            <LocaleSelector />
         </AppBar.Trail>
     </AppBar.Toolbar>
 </AppBar>

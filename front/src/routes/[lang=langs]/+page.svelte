@@ -1,16 +1,16 @@
 <script lang="ts">
     import { resolve } from "$app/paths";
-    import example_img from "$assets/language.svg";
-    import spellcheck_img from "$assets/spellcheck.svg";
-    import hyphenate_img from "$assets/hyphenation.svg";
-    import num_img from "$assets/num.svg";
-    import ipa_img from "$assets/ipa.svg";
-    import paradigm_img from "$assets/paradigm.svg";
-    import { tools_for } from "$lib/langs";
+    import example_img from "#assets/language.svg";
+    import spellcheck_img from "#assets/spellcheck.svg";
+    import hyphenate_img from "#assets/hyphenation.svg";
+    import num_img from "#assets/num.svg";
+    import ipa_img from "#assets/ipa.svg";
+    import paradigm_img from "#assets/paradigm.svg";
+    import { tools_for } from "#lib/langs.ts";
     import { page } from "$app/state";
     import { langname } from "@giellatekno/langnames";
-    import { getLocale } from "$lib/paraglide/runtime";
-    import { m } from "$lib/paraglide/messages";
+    import { getLocale } from "#lib/paraglide/runtime.js";
+    import { m } from "#lib/paraglide/messages.js";
 
     const IMAGES: { [key: string]: string } = {
         spellcheck: spellcheck_img,
@@ -71,7 +71,7 @@
                     class="border-primary-200 bg-surface-50 rounded-lg border-2 text-wrap shadow-md"
                 >
                     <a
-                        href={resolve(`/${lang}/${tool}`)}
+                        href={resolve(`/[lang=langs]/${tool}`, { lang })}
                         class="hover:preset-tonal grid h-full max-w-lg grid-cols-[auto_1fr] gap-2"
                     >
                         <div

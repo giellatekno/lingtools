@@ -1,7 +1,11 @@
 <script lang="ts">
-    import type { LanguageSchema, Table, Section } from "$lib/paradigms/paradigm_types";
-    import type { ParsedParadigm } from "$lib/parsers";
-    import { get_entry } from "$lib/paradigms/paradigm_utils";
+    import type {
+        LanguageSchema,
+        Table,
+        Section,
+    } from "#lib/paradigms/paradigm_types.ts";
+    import type { ParsedParadigm } from "#lib/parsers.ts";
+    import { get_entry } from "#lib/paradigms/paradigm_utils.ts";
     import TableComponent from "./Table.svelte";
 
     let { schema, elem }: { schema: LanguageSchema; elem: ParsedParadigm } = $props();

@@ -1,9 +1,9 @@
-import { browser } from "$app/environment";
-import { tools_for } from "$lib/langs";
+import { browser } from "$app/env";
+import { tools_for } from "#lib/langs.ts";
 import { error } from "@sveltejs/kit";
 import type { PageLoad } from "./$types";
-import { ParadigmResponse } from "$lib/types";
-import { api_fetch } from "$lib/api";
+import { ParadigmResponse } from "#lib/types.ts";
+import { api_fetch } from "#lib/api.ts";
 
 export const load: PageLoad = async ({ url, params, fetch }) => {
     if (!tools_for[params.lang].includes("paradigms")) {

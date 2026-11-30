@@ -1,4 +1,4 @@
-import type { ParsedParadigm } from "$lib/parsers";
+import type { ParsedParadigm } from "#lib/parsers.ts";
 
 export interface JsonRow {
     label: string;
