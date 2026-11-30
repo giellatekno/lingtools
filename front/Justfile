@@ -8,7 +8,7 @@ dev:
 
 # pnpm run build  --  Builds for the server, use build-local to build locally
 build:
-    SK_BASE=/lingtools pnpm run build
+    BASE_PATH=/lingtools pnpm run build
 
 # pnpm run build  -- Builds locally
 build-local:
