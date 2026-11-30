@@ -1,19 +1,14 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/forms";
 
-@import "@fontsource-variable/roboto";
-
 @import "@skeletonlabs/skeleton";
 @import "@skeletonlabs/skeleton-svelte";
-@import "../giellatekno.css";
+@import "@skeletonlabs/skeleton/themes/cerberus";
 
 @custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
-
-input:focus,
-textarea:focus,
-select:focus {
-    --tw-ring-color: var(--color-primary-500);
-    border-color: var(--color-primary-500);
+[data-theme="cerberus"] {
+    --color-root-bg-light: var(--color-surface-100);
+    --color-root-bg-dark: var(--color-surface-950);
 }
 
 @layer components {

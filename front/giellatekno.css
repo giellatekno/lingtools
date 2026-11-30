@@ -72,7 +72,7 @@
     --default-outline-width: 1px;
     --corner-shape-base: squircle;
     --corner-shape-container: squircle;
-    --color-root-bg-light: var(--color-surface-50);
+    --color-root-bg-light: var(--color-surface-100);
     --color-root-bg-dark: var(--color-surface-950);
     --color-brand-light: var(--color-primary-500);
     --color-brand-contrast-light: var(--color-primary-contrast-500);

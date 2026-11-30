@@ -23,23 +23,23 @@
 
 <Popover>
     <Popover.Trigger
-        class="btn btn-xl hover:preset-tonal hover:text-brand-contrast-light inline-flex items-center gap-1"
+        class="btn btn-xl hover:preset-tonal hover:text-brand-contrast-light"
     >
         <GlobeIcon class="size-elem-xl" />
-        <span class="text-sm font-semibold tracking-wide uppercase">
-            {cur_locale}
+        <span>
+            {m.interfacelanguage()}
         </span>
     </Popover.Trigger>
     <Portal>
         <Popover.Positioner>
             <Popover.Content
-                class="card bg-surface-100-900 outline-surface-200-800 z-50 flex max-w-md flex-col gap-2 p-4 shadow-xl outline"
+                class="card bg-surface-50-950 z-50 flex max-w-md flex-col gap-2 p-4 shadow-xl"
             >
-                <Popover.Title>
-                    <header class="text-xl font-bold">
-                        {m.interfacelanguage()}
-                    </header>
-                </Popover.Title>
+                <!-- <Popover.Title> -->
+                <!--     <header class="text-xl font-bold"> -->
+                <!--         {m.interfacelanguage()} -->
+                <!--     </header> -->
+                <!-- </Popover.Title> -->
                 <Popover.Description>
                     <ul class="flex w-full list-none flex-col gap-2">
                         {#each locales as iso}
@@ -64,7 +64,7 @@
                     </ul>
                 </Popover.Description>
                 <Popover.Arrow
-                    class="[--arrow-background:var(--color-surface-100-900)] [--arrow-size:--spacing(2)]"
+                    class="[--arrow-background:var(--color-surface-50-950)] [--arrow-size:--spacing(2)]"
                 >
                     <Popover.ArrowTip />
                 </Popover.Arrow>

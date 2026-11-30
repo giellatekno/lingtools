@@ -10,7 +10,7 @@
     <title>LingTools</title>
     <meta
         name="description"
-        content="Get access to Giellateknos linguistic tools through a simple webinterface"
+        content="Get access to Giellateknos linguistic tools through a simple web-interface"
     />
 </svelte:head>
 

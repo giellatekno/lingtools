@@ -1,41 +1,15 @@
-// sjd is commented out because the open model is not good. The actual model used is still closed
-
-// prettier-ignore
-const all_langs = [
-    "bxr", "chr", "ciw", "cor", "crk", "deu",
-    "est", "evn", "fao", "fin", "fit", "fkv",
-    "gle", "hdn", "hun", "ipk", "izh", "kal",
-    "kca", "koi", "kom", "kpv", "lav", "liv",
-    "lut", "mdf", "mhr", "mns", "mrj", "myv",
-    "nio", "nno", "nob", "olo", "rmf", "tkl",
-    "rup", "rus", "sje", "sju-x-sydlapsk", "sma", "sme", //"sjd",
-    "smj", "smn", "sms", "som", "swe", "udm",
-    "vep", "vot", "vro", "yrk"
-];
-
-// prettier-ignore
-export const langs = [
-    "bxr", "ciw", "cor", "est", "evn", "fao",
-    "fin", "fit", "fkv", "gle", "hdn", "ipk",
-    "izh", "kal", "kca", "koi", "kpv", "liv",
-    "mdf", "mhr", "mns", "mrj", "myv", "nio",
-    "nob", "olo", "rmf", "tkl", "rus", //"sjd",
-    "sje", "sju-x-sydlapsk", "sma", "sme", "smj", "smn", "sms",
-    "som", "udm", "vep", "vot", "vro", "yrk",
-];
-
 // for the filters when selecting language
+
 // prettier-ignore
 export const sami_langs = new Set([
-    "sje", "sju-x-sydlapsk", //"sjd",
-    "sma", "sme",
-    "smj", "smn", 
-    "sms",
+    "sma", "sje", "smj",
+    "sme", "smn", "sms",
+    "sju-x-sydlapsk",
 ]);
 
 // prettier-ignore
-export const nonsamiuralic_langs = new Set([
-    "est", "fin", "fkv", "fit", "izh",
+export const other_uralic = new Set([
+    "est", "fin", "fit", "fkv", "izh",
     "kca", "koi", "kpv", "liv", "mdf",
     "mhr", "mns", "mrj", "myv", "nio",
     "olo", "udm", "vep", "vot", "vro",
@@ -44,22 +18,21 @@ export const nonsamiuralic_langs = new Set([
 
 // prettier-ignore
 export const other_langs = new Set([
-    "bxr", "ciw", "cor", "crk",
-    "evn", "fao", "gle", "hdn",
-    "ipk", "kal", "nno", "nob",
+    "bxr", "ciw", "cor", "evn", "fao",
+    "gle", "hdn", "ipk", "kal", "nob",
     "rmf", "rus", "som", "tkl",
 ]);
 
+export const langs = [...sami_langs.union(other_uralic).union(other_langs)];
+
 // for determining which tools to show for a given language
 
-// anders: TODO I couldn't find where these were defined. is this correct?
-export const dependency_langs = new Set(all_langs);
-export const disambiguate_langs = new Set(all_langs);
-export const hyphenation_langs = new Set(all_langs);
-export const transcription_langs = new Set(all_langs);
+export const dependency_langs = new Set(langs);
+export const disambiguate_langs = new Set(langs);
+export const hyphenation_langs = new Set(langs);
+export const transcription_langs = new Set(langs);
 
-// these were defined in cgi-index.xsl
-export const analysis_langs = new Set(all_langs);
+export const analysis_langs = new Set(langs);
 
 // prettier-ignore
 export const paradigm_langs = new Set([
@@ -67,9 +40,9 @@ export const paradigm_langs = new Set([
     "fit", "fkv", "gle", "ipk", "izh", "kal",
     "kca", "koi", "kpv", "liv", "mdf", "mhr",
     "mns", "mrj", "myv", "nio", "nob", "olo",
-    "rus", "sje", "sju-x-sydlapsk", "sma", "sme", "smj", //"sjd",
-    "smn", "sms", "som", "udm", "vep", "vot",
-    "vro", "yrk",
+    "rus", "sje", "sju-x-sydlapsk", "sma",
+    "sme", "smj", "smn", "sms", "som", "udm",
+    "vep", "vot", "vro", "yrk",
 ]);
 
 // prettier-ignore
@@ -78,17 +51,17 @@ export const generation_langs = new Set([
     "fin", "gle", "hdn", "ipk", "izh", "kal",
     "kca", "koi", "kpv", "liv", "mdf", "mhr",
     "mns", "mrj", "myv", "nio", "nob", "olo",
-    "rus", "tkl", "sje", "sju-x-sydlapsk", "sma", "sme", //"sjd",
-    "smj", "smn", "sms", "som", "udm", "vep",
-    "vot", "vro", "yrk",
+    "rus", "tkl", "sje", "sju-x-sydlapsk",
+    "sma", "sme", "smj", "smn", "sms", "som",
+    "udm", "vep", "vot", "vro", "yrk",
 ]);
 
 // prettier-ignore
 export const num_langs = new Set([
-    "fin", "hdn", "kpv", "liv", "mdf", 
-    "mhr", "mrj", "myv", "nob","olo", "rus",
-    "sma", "sme", //"sjd",
-    "smj", "smn", "sms", "tkl", "vro", "yrk",
+    "fin", "hdn", "kpv", "liv", "mdf",
+    "mhr", "mrj", "myv", "nob","olo",
+    "rus", "sma", "sme", "smj", "smn",
+    "sms", "tkl", "vro", "yrk",
 ]);
 
 export const num_lang_details: Record<string, ("numbers" | "date" | "clock")[]> = {
@@ -105,7 +78,6 @@ export const num_lang_details: Record<string, ("numbers" | "date" | "clock")[]> 
     rus: ["numbers", "date", "clock"],
     sma: ["numbers", "date", "clock"],
     sme: ["numbers", "date", "clock"],
-    // sjd: ["numbers", "date", "clock"],
     smj: ["numbers", "date"],
     smn: ["numbers", "date"],
     sms: ["numbers", "date", "clock"],
@@ -113,6 +85,7 @@ export const num_lang_details: Record<string, ("numbers" | "date" | "clock")[]> 
     vro: ["numbers", "date"],
     yrk: ["numbers", "date", "clock"],
 };
+
 export const tools = [
     "analyze",
     "dependency",
@@ -121,11 +94,7 @@ export const tools = [
     "hyphenate",
     "numbers",
     "paradigms",
-    // "spellcheck",
     "transcribe",
-    //"ortography",
-    //"stedsnavnsordbok",
-    //"tallordsgenerator",
 ] as const;
 
 export type Tools = (typeof tools)[number];
@@ -139,7 +108,6 @@ for (const lang of langs) {
     if (generation_langs.has(lang)) tools_for[lang].push("generate");
     if (hyphenation_langs.has(lang)) tools_for[lang].push("hyphenate");
     if (paradigm_langs.has(lang)) tools_for[lang].push("paradigms");
-    //if (spellcheck_langs.has(lang)) tools_for[lang].push("spellcheck");
     if (num_langs.has(lang)) tools_for[lang].push("numbers");
     if (transcription_langs.has(lang)) tools_for[lang].push("transcribe");
 }

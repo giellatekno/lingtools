@@ -38,16 +38,16 @@
     ];
 </script>
 
-<AppBar class="preset-filled-brand sticky top-0 z-50">
+<AppBar class="preset-filled-primary-500 sticky top-0 z-50">
     <AppBar.Toolbar
         class="mx-auto w-full grid-cols-[1fr_auto_1fr] lg:grid-cols-[auto_auto]"
     >
         <AppBar.Lead class="lg:hidden">
             <MobileSideBar />
         </AppBar.Lead>
-        <AppBar.Headline class="hidden flex-row items-center gap-4 lg:flex">
-            <a href={resolve("/")} class="h4 lg:h2 flex flex-row text-center">
-                <GTLogo class="h-9.5" />
+        <AppBar.Headline class="hidden flex-row gap-4 lg:flex">
+            <a href={resolve("/")} class="h3 flex flex-row">
+                <GTLogo class="h-8.5" />
                 {m.page_title()}
             </a>
 

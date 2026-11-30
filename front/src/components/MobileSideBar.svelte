@@ -3,9 +3,9 @@
     import { page } from "$app/state";
     import { Dot, GlobeIcon, InfoIcon, MenuIcon, XIcon } from "@lucide/svelte";
     import { Dialog, Navigation, Portal } from "@skeletonlabs/skeleton-svelte";
-    import SelectLocale from "./SelectLocale.svelte";
     import { tools_for } from "#lib/langs.ts";
     import { m } from "#lib/paraglide/messages.js";
+    import LocaleSelector from "./LocaleSelector.svelte";
 
     let lang = $derived(page.params.lang);
     let on_lang_page = $derived(lang && page.url.pathname.includes("/" + lang));
@@ -117,7 +117,7 @@
                         </Navigation.Group>
                     </Navigation.Content>
                     <Navigation.Footer>
-                        <SelectLocale />
+                        <LocaleSelector />
                     </Navigation.Footer>
                 </Navigation>
             </Dialog.Content>

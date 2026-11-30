@@ -5,7 +5,7 @@
 </script>
 
 <footer
-    class="preset-filled-surface-200-800 flex w-full items-center justify-center px-6 py-3"
+    class="preset-filled-surface-300-700 flex w-full items-center justify-center px-6 py-3"
 >
     <div class="flex flex-col items-center lg:flex-row lg:gap-6">
         <div class="flex items-center">
